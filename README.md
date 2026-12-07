@@ -1,19 +1,19 @@
-# LINDEF: Lightweight Real-Time Network Intrusion Detection and Containment Framework
+# POOPEF: Packet-Observation-and-Outlier-Prevention-Enforcement-Framework
 
-LINDEF is a machine learning-based network intrusion detection project designed to identify suspicious network traffic while staying lightweight enough for local environments, school networks, small businesses, and other organizations with limited cybersecurity resources.
+POOPEF is a machine learning-based network intrusion detection project designed to identify suspicious network traffic while staying lightweight enough for local environments, school networks, small businesses, and other organizations with limited cybersecurity resources.
 
 The system uses a two-stage classification pipeline:
 
 1. A **binary detection model** classifies traffic as benign or malicious.
 2. An **attack classification model** identifies the likely attack type when suspicious traffic is detected.
 
-This repository contains the training code, Colab notebook, Streamlit dashboard, benchmark results, documentation, and simulation dashboard demo for the LINDEF project.
+This repository contains the training code, Colab notebook, Streamlit dashboard, benchmark results, documentation, and simulation dashboard demo for the POOPEF project.
 
 ---
 
 ## Project Overview
 
-Traditional intrusion detection systems can be expensive, difficult to maintain, resource-heavy, or dependent on constantly updated rules and signatures. LINDEF explores whether a lightweight machine learning system can provide strong intrusion detection performance while tracking practical deployment factors such as:
+Traditional intrusion detection systems can be expensive, difficult to maintain, resource-heavy, or dependent on constantly updated rules and signatures. POOPEF explores whether a lightweight machine learning system can provide strong intrusion detection performance while tracking practical deployment factors such as:
 
 - Accuracy
 - Precision
@@ -30,7 +30,7 @@ The goal is not only to detect attacks accurately, but also to evaluate whether 
 
 ## Core Goals
 
-LINDEF was designed around three main goals:
+POOPEF was designed around three main goals:
 
 1. **Detect malicious traffic accurately**
 2. **Classify the type of attack when possible**
@@ -40,9 +40,9 @@ The project also includes response mapping, where predicted attack types are ass
 
 ---
 
-## How LINDEF Works
+## How POOPEF Works
 
-LINDEF uses a two-stage detection process.
+POOPEF uses a two-stage detection process.
 
 ### 1. Binary Detection Model
 
@@ -87,7 +87,7 @@ Example response mapping:
 
 ## Datasets Used
 
-LINDEF combines multiple public intrusion detection datasets to improve attack coverage and reduce overfitting to a single dataset.
+POOPEF combines multiple public intrusion detection datasets to improve attack coverage and reduce overfitting to a single dataset.
 
 | Dataset | Description |
 |---|---|
@@ -120,7 +120,7 @@ The training pipeline performs the following steps:
 
 ## Models
 
-LINDEF trains two Random Forest classifiers:
+POOPEF trains two Random Forest classifiers:
 
 | Model | Purpose |
 |---|---|
@@ -144,7 +144,7 @@ These artifacts are not included in the repository by default because some model
 
 ## Results
 
-LINDEF produced strong performance in both binary detection and attack classification.
+POOPEF produced strong performance in both binary detection and attack classification.
 
 | Model | Accuracy | Precision | Recall | F1-score |
 |---|---:|---:|---:|---:|
@@ -166,18 +166,18 @@ The binary model performed especially strongly, while the attack classification 
 
 ## Benchmark Comparison
 
-LINDEF was compared against common intrusion detection approaches. The LINDEF metrics come from project testing, while the non-LINDEF values are literature-based comparison ranges summarized for context.
+POOPEF was compared against common intrusion detection approaches. The POOPEF metrics come from project testing, while the non-POOPEF values are literature-based comparison ranges summarized for context.
 
 | Method | Detection Task | Accuracy | False Positive Rate | Average Latency | RAM Usage |
 |---|---|---:|---:|---:|---:|
-| LINDEF Binary Random Forest | Normal vs. attack detection | 99.83% | 0.21% | 54.18 ms | 18.52 MB |
-| LINDEF Attack Classification Random Forest | Attack type classification | 94.15% | 0.37% | 53.79 ms | 8.32 MB |
+| POOPEF Binary Random Forest | Normal vs. attack detection | 99.83% | 0.21% | 54.18 ms | 18.52 MB |
+| POOPEF Attack Classification Random Forest | Attack type classification | 94.15% | 0.37% | 53.79 ms | 8.32 MB |
 | Signature-Based IDS | Known attack pattern matching | 94%–98% | <1% | <5 ms | 50–200 MB |
 | Anomaly-Based IDS | Detects deviations from normal behavior | 85%–95% | 3%–5% | 10–50 ms | 1–4 GB |
 | Cloud-Based Endpoint Detection | Endpoint and device monitoring | 96%–99% | 2% | 50–200 ms | Varies |
 | Rule-Based IDS | Manually written detection rules | 90%–95% | 1%–2% | 5–15 ms | 200–500 MB |
 
-LINDEF shows a strong balance of high accuracy, low false positive rate, and low RAM usage. Its latency is higher than some traditional IDS approaches, but the tradeoff is reasonable for the intended use case of lightweight monitoring in smaller or moderate-traffic environments.
+POOPEF shows a strong balance of high accuracy, low false positive rate, and low RAM usage. Its latency is higher than some traditional IDS approaches, but the tradeoff is reasonable for the intended use case of lightweight monitoring in smaller or moderate-traffic environments.
 
 ---
 
@@ -186,12 +186,12 @@ LINDEF shows a strong balance of high accuracy, low false positive rate, and low
 This repository includes a screen-recorded dashboard demo named:
 
 ```text
-lindef_simulation_dashboard
+POOPEF_simulation_dashboard
 ```
 
 The demo shows the Streamlit dashboard processing sample flow data generated from the training/testing pipeline. It demonstrates the detection pipeline without requiring a full live packet capture setup.
 
-The demo shows LINDEF:
+The demo shows POOPEF:
 
 - Loading trained model artifacts
 - Processing sample flow-style records
@@ -211,14 +211,14 @@ The dashboard is designed to support a future live workflow using:
 ```text
 TShark packet capture
 CICFlowMeter feature extraction
-LINDEF model inference
+POOPEF model inference
 Streamlit visualization
 ```
 
 If the demo video is included in this repository, it should be placed in:
 
 ```text
-demo/lindef_simulation_dashboard.mp4
+demo/POOPEF_simulation_dashboard.mp4
 ```
 
 ---
@@ -226,16 +226,16 @@ demo/lindef_simulation_dashboard.mp4
 ## Repository Structure
 
 ```text
-LINDEF/
+POOPEF/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
 │
 ├── src/
-│   └── train_lindef_models.py
+│   └── train_POOPEF_models.py
 │
 ├── notebooks/
-│   └── LINDEF_training_colab.ipynb
+│   └── POOPEF_training_colab.ipynb
 │
 ├── app/
 │   └── dashboard.py
@@ -256,13 +256,13 @@ LINDEF/
 │
 ├── demo/
 │   ├── README.md
-│   └── lindef_simulation_dashboard.mp4
+│   └── POOPEF_simulation_dashboard.mp4
 │
 └── docs/
     ├── methodology.md
     ├── limitations.md
     ├── future_work.md
-    └── LINDEF_poster.pdf
+    └── POOPEF_poster.pdf
 ```
 
 ---
@@ -272,8 +272,8 @@ LINDEF/
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/LINDEF.git
-cd LINDEF
+git clone https://github.com/YOUR-USERNAME/POOPEF.git
+cd POOPEF
 ```
 
 Install dependencies:
@@ -289,7 +289,7 @@ pip install -r requirements.txt
 The easiest way to train the models is through the Colab notebook:
 
 ```text
-notebooks/LINDEF_training_colab.ipynb
+notebooks/POOPEF_training_colab.ipynb
 ```
 
 The notebook generates:
@@ -368,16 +368,16 @@ data/README.md
 A general project poster summarizing the background, methodology, results, benchmark comparison, limitations, and future work is included in:
 
 ```text
-docs/LINDEF_Project_Poster.pdf
+docs/POOPEF_Project_Poster.pdf
 ```
 
-This poster is included as a general LINDEF project summary, not only as a competition-specific poster.
+This poster is included as a general POOPEF project summary, not only as a competition-specific poster.
 
 ---
 
 ## Limitations
 
-LINDEF has several limitations that should be considered before real-world deployment:
+POOPEF has several limitations that should be considered before real-world deployment:
 
 - Public IDS datasets may not fully represent live enterprise traffic.
 - CICFlowMeter does not directly recreate every NSL-KDD or UNSW-NB15 feature from raw packet captures.
@@ -385,7 +385,7 @@ LINDEF has several limitations that should be considered before real-world deplo
 - Some attack classes have fewer samples than others.
 - SMOTE helps class imbalance but does not fully replace real examples of rare attacks.
 - The current dashboard demo uses sample data rather than a fully deployed live network environment.
-- Benchmark values for non-LINDEF methods are literature-based comparison ranges, not direct same-hardware tests.
+- Benchmark values for non-POOPEF methods are literature-based comparison ranges, not direct same-hardware tests.
 - The model may struggle with zero-day attacks or adversarial traffic designed to evade detection.
 - Additional testing is needed in higher-bandwidth and larger network environments.
 
@@ -396,21 +396,21 @@ LINDEF has several limitations that should be considered before real-world deplo
 Future improvements include:
 
 - Improving live feature extraction with CICFlowMeter or NFStream
-- Testing LINDEF on larger and higher-bandwidth networks
+- Testing POOPEF on larger and higher-bandwidth networks
 - Expanding training data with newer intrusion detection datasets
 - Adding ensemble models such as Random Forest plus XGBoost or LightGBM
 - Tuning probability thresholds to reduce false positives
 - Adding explainability tools such as feature importance or SHAP
 - Improving containment actions based on attack type, confidence, and repeated behavior
 - Adding Docker support for easier setup
-- Directly benchmarking LINDEF against Snort, Suricata, Zeek, and endpoint detection tools on the same hardware
+- Directly benchmarking POOPEF against Snort, Suricata, Zeek, and endpoint detection tools on the same hardware
 - Improving the Streamlit dashboard for more reliable live monitoring
 
 ---
 
 ## Tools and Libraries
 
-LINDEF uses:
+POOPEF uses:
 
 - Python
 - pandas
@@ -429,7 +429,7 @@ LINDEF uses:
 
 ## Project Status
 
-LINDEF is a research prototype and science fair project. It demonstrates that a lightweight machine learning pipeline can achieve strong intrusion detection results while maintaining relatively low memory usage. Additional live-network testing is needed before real-world deployment.
+POOPEF is a research prototype and science fair project. It demonstrates that a lightweight machine learning pipeline can achieve strong intrusion detection results while maintaining relatively low memory usage. Additional live-network testing is needed before real-world deployment.
 
 ---
 
